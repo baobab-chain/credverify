@@ -2,8 +2,6 @@
 
 **Tamper-proof academic and professional credential attestations, verifiable instantly by anyone.**
 
-Part of [Baobab Labs](https://github.com/baobab-labs) — built on [Stellar](https://stellar.org).
-
 ---
 
 ## The problem
