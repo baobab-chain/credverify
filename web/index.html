@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CredVerify — Credentials nobody has to call to confirm</title>
+<meta name="description" content="Tamper-proof academic and professional credential attestations, verifiable instantly by anyone. Built on Stellar/Soroban." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">CredVerify</span>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#why-stellar">Why Stellar</a>
+      <a href="https://github.com/baobab-labs/credverify" class="cta-ghost">View on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Baobab Labs · Stellar Wave</p>
+      <h1>Stop calling the<br>registrar's office.</h1>
+      <p class="lede">
+        A forged degree looks identical to a real one on paper. CredVerify
+        puts the attestation on-chain instead — so an employer anywhere
+        can check a credential's authenticity in seconds, without ever
+        contacting the institution.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/baobab-labs/credverify" class="cta-primary">Read the protocol</a>
+        <a href="#how" class="cta-text">See how verification works ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <svg id="cred-diagram" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="280" height="180" rx="10" class="cred-body"/>
+        <circle cx="70" cy="70" r="24" class="cred-seal"/>
+        <path d="M60 70 L67 78 L82 60" class="cred-seal-check" fill="none"/>
+        <line x1="112" y1="58" x2="260" y2="58" class="cred-line-strong"/>
+        <line x1="112" y1="80" x2="230" y2="80" class="cred-line"/>
+        <line x1="40" y1="120" x2="280" y2="120" class="cred-line"/>
+        <line x1="40" y1="142" x2="250" y2="142" class="cred-line"/>
+        <line x1="40" y1="164" x2="200" y2="164" class="cred-line"/>
+
+        <line x1="20" y1="20" x2="300" y2="20" class="scan-line" id="scan-line"/>
+
+        <g id="verified-badge">
+          <rect x="196" y="176" width="86" height="26" rx="13" class="verified-pill"/>
+          <text x="239" y="193" class="verified-text">✓ VERIFIED</text>
+        </g>
+      </svg>
+      <p class="visual-caption">BSc Computer Science · University of Lagos</p>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <p class="eyebrow">The mechanism</p>
+      <h2>Issued once, checkable forever</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <div>
+            <h3>Institution issues the credential</h3>
+            <p>A registered issuer attests a credential type, title, and institution, tied to the holder's Stellar address.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <div>
+            <h3>Holder shares their credential ID</h3>
+            <p>On a CV, in a job application, wherever they'd normally list a qualification.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <div>
+            <h3>Verifier checks it directly</h3>
+            <p>Anyone can query the chain and see the credential's details, whether the issuer is still registered, and whether it's been revoked.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <div>
+            <h3>Issuer can revoke if needed</h3>
+            <p>If a credential is later found fraudulent or issued in error, the original issuer can revoke it — visible to anyone checking, immediately.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="why-stellar" class="section section-alt">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Why not just call the university</p>
+        <h2>Because that doesn't scale<br>past the first phone call</h2>
+        <p class="lede-small">
+          Manual verification puts the burden on every employer, forever,
+          for every credential ever issued — and breaks entirely if the
+          institution closes, merges, or simply doesn't answer. An
+          on-chain attestation persists independently of any single
+          office picking up the phone.
+        </p>
+      </div>
+      <div class="stat-list">
+        <div class="stat"><span class="stat-num">Instant</span><span class="stat-label">verification, no institution contact needed</span></div>
+        <div class="stat"><span class="stat-num">Global</span><span class="stat-label">checkable from anywhere, by anyone</span></div>
+        <div class="stat"><span class="stat-num">&lt;$0.01</span><span class="stat-label">typical cost to issue or revoke</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <div class="wrap cta-band-inner">
+      <h2>The issuer registry doesn't exist yet.<br>That's the first issue we need help with.</h2>
+      <a href="https://github.com/baobab-labs/credverify/blob/main/ISSUES.md" class="cta-primary cta-on-dark">See open issues</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Part of <a href="https://github.com/baobab-labs">Baobab Labs</a> — open-source, built on Stellar. MIT licensed.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
